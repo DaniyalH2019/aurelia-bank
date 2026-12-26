@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1424">
+  <title>Aurelia Private Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Aurelia home">
+        <span class="brand-mark">A</span><span class="brand-name">AURELIA<span>PRIVATE BANK</span></span>
+      </a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="activity"><span class="nav-icon">↗</span> Activity</button>
+        <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span> Account details</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="security-card"><span class="security-dot"></span><div><b>Private banking</b><small>Your demo space is active</small></div></div>
+        <button class="nav-item logout" id="logoutBtn"><span class="nav-icon">↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">PERSONAL BANKING <span>/</span> <b id="crumb">OVERVIEW</b></div>
+        <div class="top-actions"><span class="live-pill"><i></i> DEMO ENVIRONMENT</span><div class="avatar" id="avatar">A</div></div>
+      </header>
+
+      <section class="auth-screen" id="authScreen">
+        <div class="auth-visual">
+          <div class="visual-kicker">BANKING, REFINED</div>
+          <h1>Clarity in every<br><em>transaction.</em></h1>
+          <p>A considered approach to everyday banking. Thoughtfully designed around you.</p>
+          <div class="visual-orbit"><div class="orbit-ring"></div><div class="orbit-core">A<span>✦</span></div><div class="orbit-caption">AURELIA<br>EST. 1987</div></div>
+          <div class="visual-foot">DISCRETION · INTEGRITY · EXCELLENCE</div>
+        </div>
+        <div class="auth-panel">
+          <div class="auth-mobile-brand"><span class="brand-mark">A</span> AURELIA</div>
+          <div class="auth-heading"><span class="eyebrow" id="authEyebrow">WELCOME BACK</span><h2 id="authTitle">Sign in to your<br>private account.</h2><p id="authSubtitle">Enter your credentials to access your banking space.</p></div>
+          <form id="loginForm" class="auth-form">
+            <label>Account holder name<input id="loginName" autocomplete="username" placeholder="e.g. Alex Morgan" required></label>
+            <label>Password<div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" class="show-pass" data-target="loginPassword">Show</button></div></label>
+            <div class="form-row"><label class="check-label"><input type="checkbox" id="remember"> <span>Remember me</span></label><button type="button" class="text-button" id="forgotLink">Forgot password?</button></div>
+            <button class="primary-btn" type="submit">Sign in <span>→</span></button>
+            <div class="form-message" id="loginMessage" role="status"></div>
+          </form>
+          <div class="auth-switch" id="authSwitch">New to Aurelia? <button type="button" id="createLink">Open a demo account</button></div>
+          <div class="demo-note">DEMO ONLY · Do not enter real banking credentials.</div>
+        </div>
+      </section>
+
+      <section class="dashboard hidden" id="dashboard">
+        <div class="welcome-row"><div><div class="eyebrow">YOUR FINANCIAL OVERVIEW</div><h1 id="welcomeTitle">Good evening, Alex.</h1><p class="muted">Here is your account at a glance.</p></div><button class="outline-btn" id="quickProfile">Account details <span>↗</span></button></div>
+        <div class="hero-grid">
+          <article class="balance-card">
+            <div class="card-top"><span class="card-label">TOTAL AVAILABLE BALANCE</span><span class="card-chip">AURELIA <b>✦</b></span></div>
+            <div class="balance-value"><span id="currencySymbol">€</span><strong id="balanceValue">12,840.50</strong></div>
+            <div class="balance-meta"><span>Personal account</span><span class="balance-status"><i></i> Active</span></div>
+            <div class="card-bottom"><span id="maskedAccount">•••• •••• 2841</span><span>PREMIUM</span></div>
+          </article>
+          <article class="insight-card"><div class="insight-icon">✧</div><div class="eyebrow">ACCOUNT STATUS</div><h3>Everything<br>in good order.</h3><p>Your demo account is active and ready to use.</p><div class="insight-line"><span></span></div><small>ACCOUNT HEALTH <b>EXCELLENT</b></small></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">QUICK ACTIONS</div><h2>How can we help?</h2></div><span class="muted tiny">Choose a service below</span></div>
+        <div class="actions-grid">
+          <button class="action-card" data-action="deposit"><span class="action-symbol deposit-symbol">＋</span><b>Deposit funds</b><small>Add money to your account</small><span class="action-arrow">↗</span></button>
+          <button class="action-card" data-action="withdraw"><span class="action-symbol withdraw-symbol">−</span><b>Withdraw funds</b><small>Move money out of your account</small><span class="action-arrow">↗</span></button>
+          <button class="action-card" data-action="transfer"><span class="action-symbol transfer-symbol">⇄</span><b>Transfer</b><small>Demo transfer experience</small><span class="action-arrow">↗</span></button>
+          <button class="action-card" data-action="profile"><span class="action-symbol profile-symbol">◎</span><b>Account details</b><small>Manage your personal details</small><span class="action-arrow">↗</span></button>
+        </div>
+        <div class="section-heading activity-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Latest transactions</h2></div><button class="text-button" data-view="activity">View all →</button></div>
+        <div class="table-card"><div class="table-head"><span>DESCRIPTION</span><span>DATE</span><span>AMOUNT</span><span>STATUS</span></div><div id="recentRows"></div></div>
+      </section>
+
+      <section class="content-view hidden" id="activityView">
+        <div class="eyebrow">ACCOUNT HISTORY</div><h1>Activity</h1><p class="muted">A clear view of your recent account movements.</p>
+        <div class="table-card full-table"><div class="table-head"><span>DESCRIPTION</span><span>DATE</span><span>AMOUNT</span><span>STATUS</span></div><div id="allRows"></div></div>
+      </section>
+
+      <section class="content-view hidden" id="profileView">
+        <div class="eyebrow">YOUR PROFILE</div><h1>Account details</h1><p class="muted">Your personal demo account information.</p>
+        <div class="profile-card">
+          <div class="profile-head"><div class="profile-avatar" id="profileAvatar">A</div><div><h2 id="profileName">Alex Morgan</h2><span class="verified">✦ DEMO ACCOUNT HOLDER</span></div></div>
+          <div class="profile-fields"><div><small>ACCOUNT HOLDER</small><b id="detailName">Alex Morgan</b></div><div><small>ACCOUNT NUMBER</small><b id="detailAccount">•••• •••• 2841</b></div><div><small>ACCOUNT TYPE</small><b>Personal Premium</b></div><div><small>ACCOUNT STATUS</small><b class="status-text">Active</b></div></div>
+          <button class="outline-btn" id="changeNameBtn">Update account name <span>→</span></button>
+          <button class="text-button change-pass" id="changePasswordBtn">Change password</button>
+        </div>
+      </section>
+      <footer class="footer"><span>© 2026 AURELIA PRIVATE BANK</span><span>SECURE BY DESIGN · DEMONSTRATION WEBSITE</span></footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="eyebrow" id="modalEyebrow">ACCOUNT SERVICE</div><h2 id="modalTitle">Deposit funds</h2><p class="muted" id="modalDescription">Enter an amount to add to your available balance.</p>
+      <form id="modalForm"><div id="modalFields"></div><div class="form-message" id="modalMessage"></div><button class="primary-btn" type="submit" id="modalSubmit">Confirm transaction <span>→</span></button></form>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
